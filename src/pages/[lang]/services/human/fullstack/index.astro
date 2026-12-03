@@ -6,6 +6,8 @@ import { getLocale, getLocaleParams } from '@i18n/utils';
 import ServicesLayout from '@layouts/ServicesLayout.astro';
 import { getPage } from '@lib/content';
 import { getPageProps } from '@lib/navigation';
+import path from 'node:path';
+import sharp from 'sharp';
 
 export const getStaticPaths = () => getLocaleParams().map((params) => ({ params }));
 
@@ -22,7 +24,25 @@ const getIcon = (code: string) => {
 const locale = getLocale(Astro.currentLocale);
 const { data } = await getPage(locale, 'fullstack');
 const lists = (['features', 'outcomes', 'support'] as const).map((id) => ({ id, ...data[id] }));
-const { curriculum, instructors } = data;
+const { curriculum, instructors, caseStudies, feedback } = data;
+
+/**
+ * Get the intrinsic size of an image in the `public` folder, so it can be given `width` and
+ * `height` attributes to avoid layout shift.
+ * @param src Image path, e.g. `/images/foo.svg`.
+ */
+const getImageSize = async (src: string) => {
+  const { width, height } = await sharp(path.join(process.cwd(), 'public', src)).metadata();
+
+  return { width, height };
+};
+
+// Use the full row width when only one of the two sections is provided
+const row3ColClass = caseStudies && feedback ? 'col s3' : 'col';
+
+const caseLogoSizes = await Promise.all(
+  (caseStudies?.cases ?? []).map((item) => (item.logo ? getImageSize(item.logo) : undefined)),
+);
 ---
 
 <ServicesLayout {...await getPageProps(locale, 'fullstack')}>
@@ -32,7 +52,7 @@ const { curriculum, instructors } = data;
       <img src={data.heroImage} alt="" loading="lazy" />
     </div>
     <div id="main-content">
-      <div id="fullstack-row-1" class="outer">
+      <div id="fullstack-row-1" class="outer fullstack-row">
         <div class="inner row">
           {lists.map((list) => (
             <div class="col s2">
@@ -53,7 +73,7 @@ const { curriculum, instructors } = data;
           ))}
         </div>
       </div>
-      <div id="fullstack-row-2" class="outer">
+      <div id="fullstack-row-2" class="outer fullstack-row">
         <div class="inner row">
           <div class="col s3">
             <section id="fullstack-curriculum">
@@ -101,6 +121,69 @@ const { curriculum, instructors } = data;
           </div>
         </div>
       </div>
+      {(caseStudies || feedback) && (
+        <div id="fullstack-row-3" class="outer fullstack-row">
+          <div class="inner row">
+            {caseStudies && (
+              <div class={row3ColClass}>
+                <section id="fullstack-case-studies">
+                  <SectionHeader
+                    heading={caseStudies.heading}
+                    subheading={caseStudies.subheading}
+                  />
+                  <p>{caseStudies.description}</p>
+                  {caseStudies.cases.map((item, index) => (
+                    <section>
+                      <header>
+                        {item.logo && (
+                          <img
+                            src={item.logo}
+                            alt=""
+                            class="logo"
+                            loading="lazy"
+                            {...caseLogoSizes[index]}
+                          />
+                        )}
+                        <h3>{item.name}</h3>
+                      </header>
+                      <section>
+                        <h4>{caseStudies.labels.problem}</h4>
+                        <div>{item.problem}</div>
+                      </section>
+                      <section>
+                        <h4>{caseStudies.labels.outcome}</h4>
+                        <div>{item.outcome}</div>
+                      </section>
+                      <section>
+                        <h4>{caseStudies.labels.comment}</h4>
+                        <div>{item.comment}</div>
+                        <div class="contact">
+                          {item.name} {item.contact.title}
+                          <br />
+                          {item.contact.name}
+                        </div>
+                      </section>
+                    </section>
+                  ))}
+                </section>
+              </div>
+            )}
+            {feedback && (
+              <div class={row3ColClass}>
+                <section id="fullstack-feedback">
+                  <SectionHeader heading={feedback.heading} subheading={feedback.subheading} />
+                  <p>{feedback.description}</p>
+                  <ul>
+                    {feedback.participants.map((participant) => (
+                      <li>{participant.comment}</li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   </main>
 </ServicesLayout>
