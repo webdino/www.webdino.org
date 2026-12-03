@@ -1008,6 +1008,109 @@ collections:
                         label: 肩書
                         widget: string
                         i18n: true
+          - name: caseStudies
+            label: 導入事例
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - name: heading
+                label: 見出し
+                widget: string
+                i18n: true
+              - name: subheading
+                label: サブ見出し
+                widget: string
+                i18n: true
+              - name: description
+                label: 説明文
+                widget: text
+                i18n: true
+              - name: labels
+                label: ラベル
+                widget: object
+                i18n: true
+                fields:
+                  - name: problem
+                    label: 導入前の課題
+                    widget: string
+                    i18n: true
+                  - name: outcome
+                    label: 導入後の成果
+                    widget: string
+                    i18n: true
+                  - name: comment
+                    label: 担当者のコメント
+                    widget: string
+                    i18n: true
+              - name: cases
+                label: 事例
+                widget: list
+                i18n: true
+                fields:
+                  - name: name
+                    label: 企業・団体名
+                    widget: string
+                    i18n: true
+                  - name: logo
+                    label: ロゴ
+                    widget: image
+                    i18n: duplicate_if_empty
+                    required: false
+                    media_folder: /public/images/services/fullstack/cases
+                    public_folder: /images/services/fullstack/cases
+                  - name: contact
+                    label: 担当者
+                    widget: object
+                    i18n: true
+                    fields:
+                      - name: title
+                        label: 肩書
+                        widget: string
+                        i18n: true
+                      - name: name
+                        label: 名前
+                        widget: string
+                        i18n: true
+                  - name: problem
+                    label: 導入前の課題
+                    widget: text
+                    i18n: true
+                  - name: outcome
+                    label: 導入後の成果
+                    widget: text
+                    i18n: true
+                  - name: comment
+                    label: 担当者のコメント
+                    widget: text
+                    i18n: true
+          - name: feedback
+            label: 受講者の声
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - name: heading
+                label: 見出し
+                widget: string
+                i18n: true
+              - name: subheading
+                label: サブ見出し
+                widget: string
+                i18n: true
+              - name: description
+                label: 説明文
+                widget: text
+                i18n: true
+              - name: participants
+                label: 感想
+                widget: list
+                i18n: true
+                fields:
+                  - name: comment
+                    label: コメント
+                    widget: text
+                    i18n: true
           - name: contactDesc
             label: 問い合わせ説明文
             widget: text

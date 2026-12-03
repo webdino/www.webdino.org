@@ -150,6 +150,28 @@ const pages = {
       external: people.optional(),
       guests: people.optional(),
     }),
+    caseStudies: section
+      .extend({
+        description: z.string(),
+        labels: z.object({ problem: z.string(), outcome: z.string(), comment: z.string() }),
+        cases: z.array(
+          z.object({
+            name: z.string(),
+            logo: z.string().optional(),
+            contact: z.object({ title: z.string(), name: z.string() }),
+            problem: z.string(),
+            outcome: z.string(),
+            comment: z.string(),
+          }),
+        ),
+      })
+      .optional(),
+    feedback: section
+      .extend({
+        description: z.string(),
+        participants: z.array(z.object({ comment: z.string() })),
+      })
+      .optional(),
   }),
   communityPage: definePage('community', {
     feature_images: z.array(z.object({ src: z.string() })),
