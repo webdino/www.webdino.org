@@ -17,6 +17,7 @@ export const ui = /** @type {const} */ ({
     'nav.feed': 'フィード',
     'footer.copyright': 'Copyright &copy; {year} {copyright}. All rights reserved.',
     'footer.privacy': 'プライバシーポリシー',
+    'footer.info-transmission': '情報発信ポリシー',
     'date.short': '{month} 月 {day} 日',
     'date.long': '{year} 年 {month} 月 {day} 日',
     'post.read-more': '続きを読む &raquo;',

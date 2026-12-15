@@ -1632,6 +1632,59 @@ collections:
             widget: string
             i18n: true
             required: false
+      - name: info-transmission
+        label: /info-transmission/ 情報発信ポリシー
+        preview_path: /{{locale}}/info-transmission/
+        file: src/content/pages/{{locale}}/info-transmission.md
+        i18n: true
+        fields:
+          - name: title
+            label: ページタイトル
+            widget: string
+            i18n: true
+          - name: linkTitle
+            label: リンクタイトル
+            widget: string
+            i18n: true
+          - name: subtitle
+            label: サブタイトル
+            widget: string
+            i18n: true
+          - name: description
+            label: 説明文
+            widget: markdown
+            i18n: true
+          - name: date
+            label: 公開日
+            widget: datetime
+            i18n: duplicate
+            type: date
+            input_timezone: Asia/Tokyo
+          - name: lastModified
+            label: 更新日
+            widget: datetime
+            i18n: duplicate
+            type: date
+            input_timezone: Asia/Tokyo
+            required: false
+          - name: publisher
+            label: 発行者
+            widget: object
+            i18n: true
+            fields:
+              - name: name
+                label: 名前
+                widget: string
+                i18n: true
+          - name: body
+            label: 本文
+            widget: markdown
+            i18n: true
+          - name: contactDesc
+            label: 問い合わせ説明文 (上書き)
+            widget: string
+            i18n: true
+            required: false
       - name: error
         label: /error/ Page Not Found
         preview_path: /{{locale}}/error/
