@@ -30,7 +30,7 @@ const { date, lastModified, publisher } = data;
           <footer>
             <p>
               <Fragment
-                set:html={t('privacy.established', {
+                set:html={t('policy.established', {
                   date: `<time datetime="${toISOString(date)}">${formatDate(locale, date)}</time>`,
                 })}
               />
@@ -38,7 +38,7 @@ const { date, lastModified, publisher } = data;
                 <>
                   <br />
                   <Fragment
-                    set:html={t('privacy.updated', {
+                    set:html={t('policy.updated', {
                       date: `<time datetime="${toISOString(lastModified)}">${formatDate(locale, lastModified)}</time>`,
                     })}
                   />

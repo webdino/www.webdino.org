@@ -32,8 +32,8 @@ export const ui = /** @type {const} */ ({
     'author.github': 'GitHub',
     'contact.required': '必須',
     'contact.honeypot': 'こちらには何も入力しないでください:',
-    'privacy.established': '{date}制定',
-    'privacy.updated': '{date}更新',
+    'policy.established': '{date}制定',
+    'policy.updated': '{date}更新',
   },
 });
 
