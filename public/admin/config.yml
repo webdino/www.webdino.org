@@ -1632,10 +1632,10 @@ collections:
             widget: string
             i18n: true
             required: false
-      - name: info-transmission
-        label: /info-transmission/ 情報発信ポリシー
-        preview_path: /{{locale}}/info-transmission/
-        file: src/content/pages/{{locale}}/info-transmission.md
+      - name: publishing
+        label: /publishing/ 情報発信ポリシー
+        preview_path: /{{locale}}/publishing/
+        file: src/content/pages/{{locale}}/publishing.md
         i18n: true
         fields:
           - name: title

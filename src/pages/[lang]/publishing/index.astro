@@ -12,13 +12,13 @@ export const getStaticPaths = () => getLocaleParams().map((params) => ({ params 
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const page = await getPage(locale, 'info-transmission');
+const page = await getPage(locale, 'publishing');
 const { data } = page;
 const { Content } = await render(page);
 const { date, lastModified, publisher } = data;
 ---
 
-<BaseLayout {...await getPageProps(locale, 'info-transmission')}>
+<BaseLayout {...await getPageProps(locale, 'publishing')}>
   <main>
     <FeatureHeader title={data.title} subtitle={data.subtitle} />
     <div id="main-content">

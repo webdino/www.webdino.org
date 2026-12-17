@@ -26,7 +26,7 @@ const pageNames = /** @type {const} */ ([
   'careers',
   'contact',
   'privacy',
-  'info-transmission',
+  'publishing',
   'error',
 ]);
 
