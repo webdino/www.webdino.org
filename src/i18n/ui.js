@@ -17,6 +17,7 @@ export const ui = /** @type {const} */ ({
     'nav.feed': 'フィード',
     'footer.copyright': 'Copyright &copy; {year} {copyright}. All rights reserved.',
     'footer.privacy': 'プライバシーポリシー',
+    'footer.publishing': '情報発信ポリシー',
     'date.short': '{month} 月 {day} 日',
     'date.long': '{year} 年 {month} 月 {day} 日',
     'post.read-more': '続きを読む &raquo;',
@@ -31,8 +32,8 @@ export const ui = /** @type {const} */ ({
     'author.github': 'GitHub',
     'contact.required': '必須',
     'contact.honeypot': 'こちらには何も入力しないでください:',
-    'privacy.established': '{date}制定',
-    'privacy.updated': '{date}更新',
+    'policy.established': '{date}制定',
+    'policy.updated': '{date}更新',
   },
 });
 

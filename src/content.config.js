@@ -233,6 +233,11 @@ const pages = {
       contact: z.object({ title: z.string(), email: z.string() }),
     }),
   }),
+  publishingPage: definePage('publishing', {
+    date: z.coerce.date(),
+    lastModified: z.coerce.date().optional(),
+    publisher: z.object({ name: z.string() }),
+  }),
   errorPage: definePage('error', {}),
 };
 
